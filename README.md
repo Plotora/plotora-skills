@@ -9,28 +9,28 @@ Installable agent skills for Plotora.
 
 ## Install
 
-Install globally for a specific agent:
+List available skills from this repository:
 
 ```bash
-npx skills add Plotora/plotora-skills --skill plotora -a codex -g -y
+npx skills add Plotora/plotora-skills --list
 ```
 
-Install for multiple agents:
+Install globally for your current agent:
+
+```bash
+npx skills add Plotora/plotora-skills --skill plotora -g -y
+```
+
+Install globally for selected agents:
 
 ```bash
 npx skills add Plotora/plotora-skills --skill plotora \
   -a codex -a claude-code -a cursor -g -y
 ```
 
-Codex's bundled skill installer can also install from GitHub:
-
-```bash
-python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo Plotora/plotora-skills \
-  --path plotora
-```
-
-Restart Codex after installing the skill.
+Replace the `-a` values with whichever agents you use, or omit `-a` to let the
+`skills` CLI use its default detection flow. Restart or reload your agent after
+installing if it does not pick up new skills live.
 
 ## Configuration
 

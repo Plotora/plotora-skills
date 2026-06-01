@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small Plotora Developer API helper for Codex skills."""
+"""Small Plotora Developer API helper for agent skills."""
 
 from __future__ import annotations
 
