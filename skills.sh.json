@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Plotora",
+      "description": "Skills for generating and inspecting Plotora media tasks from AI agents.",
+      "skills": ["plotora"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate skill structure
+        run: python3 scripts/validate_skill.py plotora
+
+      - name: Validate skills.sh page config
+        run: python3 -m json.tool skills.sh.json > /dev/null
+
+      - name: Validate skills CLI discovery
+        run: npm exec --yes --package skills -- skills add . --list
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+
+      - name: Compile helper scripts
+        run: python3 -m py_compile plotora/scripts/plotora_api.py scripts/validate_skill.py scripts/check_openapi_coverage.py
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v

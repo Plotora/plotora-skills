@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plotora"
+  short_description: "Generate images and videos with Plotora"
+  default_prompt: "Use $plotora to create a Plotora image or video task and check the result."
